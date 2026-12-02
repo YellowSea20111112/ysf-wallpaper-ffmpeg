@@ -7,6 +7,7 @@ YSF Wallpaper 场景转 MP4 管线使用的 LGPL FFmpeg n7.1 对应源码与构�
 ## 对应二进制
 
 - 文件名：`ffmpeg-mp4.exe`
+- 下载：<https://github.com/YellowSea20111112/ysf-wallpaper-ffmpeg/releases/tag/26.12.02>
 - 版本：FFmpeg n7.1
 - 体积：1,549,824 字节（约 1.48 MiB）
 - 许可：LGPL v2.1 或更高版本（不是 GPL）
