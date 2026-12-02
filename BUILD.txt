@@ -1,0 +1,49 @@
+FFmpeg n7.1 最小 MP4-only 构建
+
+源码包：ffmpeg-n7.1.tar.gz
+SHA-256：7DDAD2D992BD250A6C56053C26029F7E728BEBF0F37F80CF3F8A0E6EC706431A
+
+编译器：w64devkit 2.11.0
+GCC：16.2.0
+目标：Windows x64
+构建日期：2026-12-02
+
+步骤：
+
+tar -xzf ffmpeg-n7.1.tar.gz
+cd FFmpeg-n7.1
+
+./configure \
+  --target-os=mingw32 \
+  --arch=x86_64 \
+  --disable-everything \
+  --enable-encoder=h264_mf \
+  --enable-muxer=mp4 \
+  --enable-demuxer=rawvideo \
+  --enable-decoder=rawvideo \
+  --enable-protocol=file,pipe \
+  --enable-filter=scale,format \
+  --enable-mediafoundation \
+  --enable-static \
+  --disable-shared \
+  --enable-small \
+  --disable-autodetect \
+  --disable-x86asm \
+  --disable-network \
+  --disable-ffprobe \
+  --disable-ffplay \
+  --disable-doc \
+  --disable-debug
+
+make -j
+
+产物：
+
+ffmpeg.exe
+
+重命名为：
+
+ffmpeg-mp4.exe
+
+体积：1,549,824 字节
+许可：LGPL v2.1 或更高版本
