@@ -1,4 +1,4 @@
-FFmpeg n7.1 最小 MP4-only 构建
+ffmpeg-mp4 —— 只做“场景帧 / 常见容器 → H.264 → MP4”的最小 LGPL 构建
 
 源码包：ffmpeg-n7.1.tar.gz
 SHA-256：7DDAD2D992BD250A6C56053C26029F7E728BEBF0F37F80CF3F8A0E6EC706431A
@@ -7,6 +7,9 @@ SHA-256：7DDAD2D992BD250A6C56053C26029F7E728BEBF0F37F80CF3F8A0E6EC706431A
 GCC：16.2.0
 目标：Windows x64
 构建日期：2026-12-02
+构建时间：2026-12-02 21:55
+
+源码状态：未修改 FFmpeg 源码；构建树中的 4,336 个 .c / .h 文件与源码包逐文件比对，SHA-256 全部一致。
 
 步骤：
 
@@ -19,8 +22,8 @@ cd FFmpeg-n7.1
   --disable-everything \
   --enable-encoder=h264_mf \
   --enable-muxer=mp4 \
-  --enable-demuxer=rawvideo \
-  --enable-decoder=rawvideo \
+  --enable-demuxer=image2,rawvideo,mov,matroska,avi,flv,mpegts \
+  --enable-decoder=bmp,rawvideo \
   --enable-protocol=file,pipe \
   --enable-filter=scale,format \
   --enable-mediafoundation \
@@ -45,5 +48,12 @@ ffmpeg.exe
 
 ffmpeg-mp4.exe
 
-体积：1,549,824 字节
+体积：1,804,800 字节（约 1.72 MiB）
+SHA-256：D2265B3307818849ED387EBCBE90BA5CD9AF8C55F16A4E20CC129A213CF916B6
 许可：LGPL v2.1 或更高版本
+
+能力：
+- BMP 序列（image2 + bmp 解码）→ h264_mf → MP4
+- rawvideo 裸帧 → h264_mf → MP4
+- 常见容器（MP4/MOV、MKV/WebM、AVI、FLV、MPEG-TS）不解码，直接 -c copy 重封装为 MP4
+- 不包含视频解码器（除 BMP/rawvideo），播放解码交给 libVLC / Media Foundation
