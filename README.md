@@ -37,7 +37,7 @@ MP4/MOV、MKV/WebM、AVI、FLV、MPEG-TS
 保留的组件：
 
 - 编码器：`h264_mf`
-- 封装器：`mp4`、`mov`
+- 封装器：`mp4`
 - 输入解复用器：`image2`、`rawvideo`、`mov`、`matroska`、`avi`、`flv`、`mpegts`
 - 解码器：`bmp`、`rawvideo`
 - 协议：`file`、`pipe`
